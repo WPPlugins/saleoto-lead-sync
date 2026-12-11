@@ -4,78 +4,84 @@ Tags: leads, crm, contact-form-7, wpforms, fluent-forms
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Sync automotive customer leads from popular WordPress forms straight to your SaleOto app CRM with HMAC-SHA256 signing and push alerts.
+Đồng bộ khách hàng từ các form WordPress về app SaleOto CRM kèm thông báo đẩy tức thì và bảo mật HMAC-SHA256.
 
 == Description ==
 
-**SaleOto Lead Sync** connects any WordPress automotive dealership website to your [SaleOto](https://saleoto.com/) app account so customer quote, test-drive, and installment inquiries arrive immediately in your personal CRM with mobile push notifications.
+**SaleOto Lead Sync** kết nối mọi website bán xe ô tô WordPress với tài khoản ứng dụng [SaleOto](https://saleoto.com/) của bạn để các yêu cầu báo giá, lái thử, tư vấn trả góp từ khách hàng đổ thẳng về Sổ khách CRM cá nhân kèm thông báo đẩy ngay lập tức trên điện thoại.
 
-You do not need any specific theme or website builder — the plugin works standalone on any WordPress site and automatically detects active form plugins.
+Plugin hoạt động độc lập trên mọi giao diện (theme) và trình dựng trang, tự động phát hiện các plugin form đang cài trên website của bạn.
 
-= Supported Form Plugins =
+= Hỗ trợ 10+ plugin form phổ biến =
 
-* **Contact Form 7** (syncs even if your site SMTP email fails)
+* **Contact Form 7** (đồng bộ ổn định ngay cả khi máy chủ gửi email SMTP bị lỗi)
 * **WPForms** (Lite & Pro)
 * **Fluent Forms**
-* **Elementor Pro Forms** (with keyword exclusion for internal/recruitment forms)
+* **Elementor Pro Forms** (tự động nhận diện form có SĐT, hỗ trợ lọc bỏ form tuyển dụng/nội bộ)
 * **Gravity Forms**
 * **Forminator**
 * **Ninja Forms**
 * **JetFormBuilder**
 * **Formidable Forms**
 * **MetForm**
-* **Custom HTML forms** via the `saleoto_lead_send()` PHP helper function
+* **Form HTML tự viết** thông qua hàm PHP `saleoto_lead_send()`
 
-= Key Features =
+= Tính năng nổi bật =
 
-* **Fast & Non-blocking:** Leads are queued and delivered on PHP `shutdown` so form submissions never slow down for visitors.
-* **Automatic Retries:** If a temporary network outage occurs, queued leads are retried via WP-Cron with exponential backoff for up to 3 days.
-* **Smart Field Detection:** Automatically identifies Vietnamese mobile numbers, customer names, vehicle models, and inquiry intent (quote, test drive, installment, deposit), with optional manual field mapping per form.
-* **Secure Server-Side Signing:** All requests are signed with HMAC-SHA256 using your domain-scoped `xdhl_...` key; secret keys are never exposed to the browser.
-* **Masked Delivery Log:** View the last 20 delivery attempts (with masked phone numbers) directly in Settings → SaleOto.
+* **Siêu nhẹ, không làm chậm web:** Không tải bất kỳ file CSS/JS nào ngoài trang chủ; gửi khách chạy ngầm sau `shutdown` nên khách bấm gửi form phản hồi ngay tức thì.
+* **Tự động gửi lại khi rớt mạng:** Nếu kết nối tạm gián đoạn, khách hàng được lưu vào hàng đợi cục bộ và tự động gửi lại qua WP-Cron tối đa 3 ngày — không lo sót khách.
+* **Nhận diện trường thông minh:** Tự động bóc tách SĐT di động Việt Nam, họ tên khách, dòng xe quan tâm và nhu cầu (báo giá, lái thử, trả góp, đặt cọc), hỗ trợ chọn cột thủ công từng form.
+* **Bảo mật ký số HMAC-SHA256:** Mọi yêu cầu gửi từ máy chủ đều ký bằng khóa riêng theo tên miền `xdhl_...`, không bao giờ lộ khóa ra trình duyệt.
+* **Nhật ký gửi rõ ràng:** Theo dõi 20 lượt gửi gần nhất (đã che một phần SĐT để bảo mật) ngay trong mục **Cài đặt → SaleOto**.
 
 == External services ==
 
-This plugin connects to the **SaleOto** web application (`https://saleoto.com`) to verify your website connection and deliver customer form leads into your SaleOto CRM account.
+Plugin kết nối tới ứng dụng web **SaleOto** (`https://saleoto.com`) để xác thực kết nối tên miền và chuyển thông tin khách để lại từ form vào Sổ khách CRM SaleOto của chủ website.
+(English summary: This plugin connects to the SaleOto web application at `https://saleoto.com` to verify website connection and deliver submitted form leads into your SaleOto CRM account.)
 
-* **Connection check endpoint:** `https://saleoto.com/wp-json/xdhub/v1/web-lead/kiem-tra` — called only when an administrator clicks "Test Connection" or saves a new lead key. Sends your website hostname and plugin version signed with your domain key.
-* **Lead delivery endpoint:** `https://saleoto.com/wp-json/xdhub/v1/web-lead` — called when a visitor submits an enabled lead form containing a valid mobile phone number. Sends the visitor's submitted phone number, name (if provided), vehicle of interest, detected intent, form title, source page URL, and remaining form field notes.
-* **Service provider:** SaleOto (`https://saleoto.com/`)
-* **Terms of Service:** [https://saleoto.com/terms-of-service/](https://saleoto.com/terms-of-service/)
-* **Privacy Policy:** [https://saleoto.com/privacy-policy/](https://saleoto.com/privacy-policy/)
+* **Endpoint kiểm tra kết nối (Connection check):** `https://saleoto.com/wp-json/xdhub/v1/web-lead/kiem-tra` — chỉ gọi khi quản trị viên bấm "Kiểm tra kết nối" hoặc lưu khóa mới. Gửi tên miền website và phiên bản plugin có chữ ký HMAC-SHA256.
+* **Endpoint gửi khách hàng (Lead delivery):** `https://saleoto.com/wp-json/xdhub/v1/web-lead` — gọi khi khách truy cập gửi form đã bật đồng bộ có chứa SĐT hợp lệ. Gửi SĐT, tên khách (nếu có), dòng xe quan tâm, nhu cầu, tên form, đường dẫn trang nguồn và ghi chú các trường còn lại.
+* **Nhà cung cấp dịch vụ (Service provider):** SaleOto (`https://saleoto.com/`)
+* **Điều khoản sử dụng (Terms of Service):** [https://saleoto.com/terms-of-service/](https://saleoto.com/terms-of-service/)
+* **Chính sách bảo mật (Privacy Policy):** [https://saleoto.com/privacy-policy/](https://saleoto.com/privacy-policy/)
 
-No data is sent to `saleoto.com` until you explicitly paste your lead key (`xdhl_...`) and enable at least one form in **Settings → SaleOto**.
+Không có bất kỳ dữ liệu nào được gửi tới `saleoto.com` cho đến khi bạn chủ động dán khóa nhận khách (`xdhl_...`) và tích bật ít nhất một form trong **Cài đặt → SaleOto**.
 
 == Installation ==
 
-1. Upload the `saleoto-lead-sync` folder to `/wp-content/plugins/` or install the plugin directly through the WordPress Plugins screen.
-2. Activate the plugin through the **Plugins** screen in WordPress.
-3. Open the [SaleOto app](https://saleoto.com/app), go to **Settings → Website Leads**, add your website domain, and copy your `xdhl_...` lead key once approved.
-4. In WordPress admin, go to **Settings → SaleOto**, paste your lead key, select the customer lead forms you want to sync, and click **Save Settings**.
+1. Trong quản trị WordPress, vào **Plugin → Cài mới**, tìm **SaleOto Lead Sync**, bấm **Cài đặt** rồi **Kích hoạt** (hoặc tải thư mục `saleoto-lead-sync` lên `/wp-content/plugins/`).
+2. Mở [ứng dụng SaleOto](https://saleoto.com/app), vào **Thiết lập → Nhận khách từ website**, thêm tên miền website của bạn và sao chép khóa `xdhl_...` sau khi được duyệt.
+3. Quay lại quản trị WordPress, vào **Cài đặt → SaleOto**, dán khóa nhận khách, tích chọn các form cần đồng bộ rồi bấm **Lưu cài đặt**.
+4. Khi thấy trạng thái màu xanh **Đã kết nối**, mọi khách mới gửi form sẽ đổ thẳng về Sổ khách SaleOto của bạn.
 
 == Frequently Asked Questions ==
 
-= Does this replace my existing form email notifications? =
+= Plugin có thay thế email thông báo form hiện tại của web không? =
 
-No. Your existing form emails and storage continue working normally. SaleOto Lead Sync runs alongside them.
+Không. Email thông báo và dữ liệu lưu trên website của bạn vẫn hoạt động bình thường. SaleOto Lead Sync chỉ chạy song song để đẩy thêm khách về app SaleOto.
 
-= What happens if saleoto.com is temporarily unreachable? =
+= Nếu saleoto.com tạm mất kết nối thì khách có bị mất không? =
 
-Leads are saved to a local retry queue and automatically retried via WP-Cron for up to 3 days. You can also click "Retry Now" in Settings → SaleOto.
+Không. Khách hàng sẽ được lưu vào hàng đợi cục bộ và tự động gửi lại qua WP-Cron tối đa 3 ngày. Bạn cũng có thể bấm **Gửi lại ngay** trong **Cài đặt → SaleOto**.
 
-= Does this slow down my website frontend? =
+= Cài plugin có làm chậm tốc độ tải trang web không? =
 
-No. The plugin loads zero CSS or JavaScript on the public frontend and sends leads asynchronously after the form response completes.
+Không. Plugin tải **0 byte CSS/JS** ở giao diện người dùng (frontend) và đẩy dữ liệu ngầm sau khi form đã phản hồi xong cho khách.
 
 == Screenshots ==
 
-1. Settings → SaleOto: connect your SaleOto lead key, choose which WordPress forms to sync, and monitor recent lead deliveries.
+1. Màn hình Cài đặt → SaleOto: dán khóa kết nối, chọn các biểu mẫu WordPress cần đồng bộ và theo dõi lịch sử gửi khách gần đây.
+2. Cài đặt nhanh SaleOto Lead Sync trực tiếp từ kho Plugin chính thức trong trang quản trị WordPress.
 
 == Changelog ==
 
+= 1.0.1 =
+* Việt hóa toàn bộ giao diện quản trị (Cài đặt → SaleOto), thông báo trạng thái, mô tả và hướng dẫn sử dụng tiếng Việt.
+* Cập nhật bộ ảnh chụp màn hình và ảnh bìa tiếng Việt chuẩn tên miền saleoto.com.
+
 = 1.0.0 =
-* Initial public release supporting 10 popular WordPress form plugins and the `saleoto_lead_send()` developer helper.
+* Phiên bản phát hành đầu tiên hỗ trợ 10 plugin form phổ biến trên WordPress và hàm `saleoto_lead_send()` cho form tùy chỉnh.

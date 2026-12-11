@@ -171,7 +171,7 @@ final class SaleOto_Lead_Core {
 				'ok'    => false,
 				'retry' => true,
 				'code'  => 'no_key',
-				'msg'   => __( 'Lead key is not configured.', 'saleoto-lead-sync' ),
+				'msg'   => __( 'Chưa cấu hình khóa nhận khách.', 'saleoto-lead-sync' ),
 				'data'  => array(),
 			);
 		}
@@ -208,7 +208,7 @@ final class SaleOto_Lead_Core {
 				'retry' => true,
 				'code'  => 'network',
 				/* translators: %s: WP_Error message */
-				'msg'   => sprintf( __( 'Could not connect to saleoto.com: %s', 'saleoto-lead-sync' ), $res->get_error_message() ),
+				'msg'   => sprintf( __( 'Không kết nối được tới saleoto.com: %s', 'saleoto-lead-sync' ), $res->get_error_message() ),
 				'data'  => array(),
 			);
 		}
@@ -222,14 +222,14 @@ final class SaleOto_Lead_Core {
 				'ok'    => true,
 				'retry' => false,
 				'code'  => 'ok',
-				'msg'   => (string) ( $data['msg'] ?? __( 'Delivered', 'saleoto-lead-sync' ) ),
+				'msg'   => (string) ( $data['msg'] ?? __( 'Đã chuyển tới app', 'saleoto-lead-sync' ) ),
 				'data'  => $data,
 			);
 		}
 
 		$code = (string) ( $data['code'] ?? 'http_' . $http );
 		/* translators: %d: HTTP status code */
-		$msg  = (string) ( $data['message'] ?? sprintf( __( 'saleoto.com returned HTTP %d', 'saleoto-lead-sync' ), $http ) );
+		$msg  = (string) ( $data['message'] ?? sprintf( __( 'saleoto.com trả lỗi HTTP %d', 'saleoto-lead-sync' ), $http ) );
 
 		return array(
 			'ok'    => false,
@@ -329,7 +329,7 @@ final class SaleOto_Lead_Core {
 		if ( ! is_array( $data ) ) {
 			return false;
 		}
-		$title = (string) ( $data['form'] ?? __( 'Custom Form', 'saleoto-lead-sync' ) );
+		$title = (string) ( $data['form'] ?? __( 'Form tùy chỉnh', 'saleoto-lead-sync' ) );
 		$page  = (string) ( $data['trang'] ?? '' );
 		if ( '' === $page ) {
 			$ref  = wp_get_referer();
@@ -409,7 +409,7 @@ final class SaleOto_Lead_Core {
 					'sdt'  => self::mask_phone( (string) ( $item['p']['sdt'] ?? '' ) ),
 					'ok'   => $res['ok'],
 					'msg'  => $res['ok']
-						? ( ! empty( $res['data']['trung'] ) ? __( 'Already delivered (duplicate)', 'saleoto-lead-sync' ) : __( 'Delivered to app', 'saleoto-lead-sync' ) )
+						? ( ! empty( $res['data']['trung'] ) ? __( 'Đã gửi trước đó (trùng lặp)', 'saleoto-lead-sync' ) : __( 'Đã chuyển tới app', 'saleoto-lead-sync' ) )
 						: $res['msg'],
 				)
 			);

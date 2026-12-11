@@ -78,7 +78,7 @@ final class SaleOto_Lead_Admin {
 	 */
 	public static function handle_save() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to perform this action.', 'saleoto-lead-sync' ) );
+			wp_die( esc_html__( 'Bạn không có quyền thực hiện thao tác này.', 'saleoto-lead-sync' ) );
 		}
 		check_admin_referer( 'saleoto_lead_save' );
 
@@ -100,7 +100,7 @@ final class SaleOto_Lead_Admin {
 				$opt['last'] = array();
 				$key_changed = true;
 			} else {
-				$err = __( 'Invalid key format. Please copy the full xdhl_... key from the SaleOto app.', 'saleoto-lead-sync' );
+				$err = __( 'Định dạng khóa không hợp lệ. Vui lòng sao chép đầy đủ khóa xdhl_... từ ứng dụng SaleOto.', 'saleoto-lead-sync' );
 			}
 		}
 
@@ -148,9 +148,9 @@ final class SaleOto_Lead_Admin {
 			self::set_notice( 'error', $err );
 		} elseif ( $key_changed ) {
 			SaleOto_Lead_Core::check();
-			self::set_notice( 'success', __( 'Settings saved and connection checked.', 'saleoto-lead-sync' ) );
+			self::set_notice( 'success', __( 'Đã lưu cài đặt và kiểm tra kết nối.', 'saleoto-lead-sync' ) );
 		} else {
-			self::set_notice( 'success', __( 'SaleOto lead sync settings saved.', 'saleoto-lead-sync' ) );
+			self::set_notice( 'success', __( 'Đã lưu cài đặt đồng bộ khách hàng SaleOto.', 'saleoto-lead-sync' ) );
 		}
 
 		wp_safe_redirect( self::page_url() );
@@ -162,11 +162,11 @@ final class SaleOto_Lead_Admin {
 	 */
 	public static function handle_check() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to perform this action.', 'saleoto-lead-sync' ) );
+			wp_die( esc_html__( 'Bạn không có quyền thực hiện thao tác này.', 'saleoto-lead-sync' ) );
 		}
 		check_admin_referer( 'saleoto_lead_check' );
 		SaleOto_Lead_Core::check();
-		self::set_notice( 'info', __( 'Connection status refreshed.', 'saleoto-lead-sync' ) );
+		self::set_notice( 'info', __( 'Đã cập nhật trạng thái kết nối.', 'saleoto-lead-sync' ) );
 		wp_safe_redirect( self::page_url() );
 		exit;
 	}
@@ -176,11 +176,11 @@ final class SaleOto_Lead_Admin {
 	 */
 	public static function handle_flush() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to perform this action.', 'saleoto-lead-sync' ) );
+			wp_die( esc_html__( 'Bạn không có quyền thực hiện thao tác này.', 'saleoto-lead-sync' ) );
 		}
 		check_admin_referer( 'saleoto_lead_flush' );
 		SaleOto_Lead_Core::flush( true );
-		self::set_notice( 'info', __( 'Retry queue processed.', 'saleoto-lead-sync' ) );
+		self::set_notice( 'info', __( 'Đã xử lý hàng đợi gửi lại.', 'saleoto-lead-sync' ) );
 		wp_safe_redirect( self::page_url() );
 		exit;
 	}
@@ -190,11 +190,11 @@ final class SaleOto_Lead_Admin {
 	 */
 	public static function handle_clear_log() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to perform this action.', 'saleoto-lead-sync' ) );
+			wp_die( esc_html__( 'Bạn không có quyền thực hiện thao tác này.', 'saleoto-lead-sync' ) );
 		}
 		check_admin_referer( 'saleoto_lead_clear_log' );
 		delete_option( SaleOto_Lead_Core::LOG );
-		self::set_notice( 'info', __( 'Recent delivery log cleared.', 'saleoto-lead-sync' ) );
+		self::set_notice( 'info', __( 'Đã xóa lịch sử gửi gần đây.', 'saleoto-lead-sync' ) );
 		wp_safe_redirect( self::page_url() );
 		exit;
 	}
@@ -210,14 +210,14 @@ final class SaleOto_Lead_Admin {
 	 */
 	private static function render_field_select( $provider, $fid, $col, $fields, $map ) {
 		if ( ! $fields ) {
-			echo '<span class="saleoto-lead-muted">' . esc_html__( 'Auto-detect', 'saleoto-lead-sync' ) . '</span>';
+			echo '<span class="saleoto-lead-muted">' . esc_html__( 'Tự động nhận diện', 'saleoto-lead-sync' ) . '</span>';
 			return;
 		}
 		$current = (string) ( $map[ $col ] ?? '' );
 		$name    = 'saleoto_lead[forms][' . $provider . '][' . $fid . '][' . $col . ']';
 		?>
 		<select class="saleoto-lead-select" name="<?php echo esc_attr( $name ); ?>">
-			<option value=""><?php esc_html_e( 'Auto-detect', 'saleoto-lead-sync' ); ?></option>
+			<option value=""><?php esc_html_e( 'Tự động nhận diện', 'saleoto-lead-sync' ); ?></option>
 			<?php
 			foreach ( $fields as $fname => $meta ) :
 				$lbl = (string) ( $meta[0] ?? $fname );
@@ -269,21 +269,21 @@ final class SaleOto_Lead_Admin {
 
 			<?php if ( class_exists( 'VinhXD_SaleOto_Lead' ) && VinhXD_SaleOto_Lead::ready() ) : ?>
 				<div class="notice notice-warning">
-					<p><?php esc_html_e( 'Notice: VinhXD AI Chatbot is also active and connected to SaleOto for Fluent Forms on this site. SaleOto automatically deduplicates identical Fluent Forms entries, though enabling Fluent Forms in one plugin is recommended.', 'saleoto-lead-sync' ); ?></p>
+					<p><?php esc_html_e( 'Lưu ý: Plugin VinhXD AI Chatbot cũng đang bật và kết nối SaleOto cho Fluent Forms trên website này. SaleOto tự động chống trùng các lượt gửi Fluent Forms giống nhau, nhưng bạn nên chỉ bật Fluent Forms ở một plugin.', 'saleoto-lead-sync' ); ?></p>
 				</div>
 			<?php endif; ?>
 
 			<div class="saleoto-lead-card">
-				<h2><?php esc_html_e( 'Quick 3-Step Setup', 'saleoto-lead-sync' ); ?></h2>
+				<h2><?php esc_html_e( 'Thiết lập nhanh 3 bước', 'saleoto-lead-sync' ); ?></h2>
 				<div class="saleoto-lead-steps">
 					<div class="saleoto-lead-step">
-						<b><?php esc_html_e( 'Step 1: Get your key in SaleOto', 'saleoto-lead-sync' ); ?></b>
+						<b><?php esc_html_e( 'Bước 1: Lấy khóa trong SaleOto', 'saleoto-lead-sync' ); ?></b>
 						<?php
 						echo wp_kses(
 							sprintf(
 								/* translators: 1: SaleOto app link, 2: current website domain */
-								__( 'Open the %1$s → Settings → Website Leads → add domain <code>%2$s</code> → once approved, copy your key.', 'saleoto-lead-sync' ),
-								'<a href="https://saleoto.com/app" target="_blank" rel="noopener noreferrer">' . esc_html__( 'SaleOto app', 'saleoto-lead-sync' ) . '</a>',
+								__( 'Mở %1$s → Thiết lập → Nhận khách từ website → thêm tên miền <code>%2$s</code> → sau khi được duyệt, sao chép khóa.', 'saleoto-lead-sync' ),
+								'<a href="https://saleoto.com/app" target="_blank" rel="noopener noreferrer">' . esc_html__( 'ứng dụng SaleOto', 'saleoto-lead-sync' ) . '</a>',
 								esc_html( $domain )
 							),
 							array(
@@ -298,12 +298,12 @@ final class SaleOto_Lead_Admin {
 						?>
 					</div>
 					<div class="saleoto-lead-step">
-						<b><?php esc_html_e( 'Step 2: Paste key & verify', 'saleoto-lead-sync' ); ?></b>
-						<?php esc_html_e( 'Paste your xdhl_... key below and click Save Settings. A green "Connected" status confirms your site is ready.', 'saleoto-lead-sync' ); ?>
+						<b><?php esc_html_e( 'Bước 2: Dán khóa & kiểm tra', 'saleoto-lead-sync' ); ?></b>
+						<?php esc_html_e( 'Dán khóa xdhl_... vào ô bên dưới và bấm Lưu cài đặt. Trạng thái màu xanh "Đã kết nối" xác nhận website đã sẵn sàng.', 'saleoto-lead-sync' ); ?>
 					</div>
 					<div class="saleoto-lead-step">
-						<b><?php esc_html_e( 'Step 3: Choose forms to sync', 'saleoto-lead-sync' ); ?></b>
-						<?php esc_html_e( 'Tick the customer lead forms below. New submissions appear immediately in your SaleOto CRM with push alerts.', 'saleoto-lead-sync' ); ?>
+						<b><?php esc_html_e( 'Bước 3: Chọn form cần đồng bộ', 'saleoto-lead-sync' ); ?></b>
+						<?php esc_html_e( 'Tích chọn các form nhận khách bên dưới. Khách mới gửi sẽ vào thẳng Sổ khách SaleOto kèm thông báo đẩy tức thì.', 'saleoto-lead-sync' ); ?>
 					</div>
 				</div>
 			</div>
@@ -313,33 +313,33 @@ final class SaleOto_Lead_Admin {
 				<input type="hidden" name="action" value="saleoto_lead_save">
 
 				<div class="saleoto-lead-card">
-					<h2><?php esc_html_e( '1. SaleOto Account Connection', 'saleoto-lead-sync' ); ?></h2>
+					<h2><?php esc_html_e( '1. Kết nối tài khoản SaleOto', 'saleoto-lead-sync' ); ?></h2>
 
 					<?php
 					if ( SaleOto_Lead_Core::ready() ) :
 						$ok  = ! empty( $last['ok'] );
 						$cho = in_array( (string) ( $last['code'] ?? '' ), array( 'cho', 'xdh_wl_cho' ), true );
 						if ( empty( $last['luc'] ) ) {
-							$status_text = __( 'Not verified yet — click "Test Connection".', 'saleoto-lead-sync' );
+							$status_text = __( 'Chưa kiểm tra — hãy bấm "Kiểm tra kết nối".', 'saleoto-lead-sync' );
 						} else {
 							$base_msg = $ok
 								/* translators: %s: salesperson name in SaleOto */
-								? sprintf( __( 'Connected. New leads go directly to %s in SaleOto.', 'saleoto-lead-sync' ), $last['sale'] ?: __( 'your account', 'saleoto-lead-sync' ) )
-								: ( $last['msg'] ?: __( 'Connection error.', 'saleoto-lead-sync' ) );
+								? sprintf( __( 'Đã kết nối. Khách mới vào thẳng sổ khách của %s trong SaleOto.', 'saleoto-lead-sync' ), $last['sale'] ?: __( 'tài khoản của bạn', 'saleoto-lead-sync' ) )
+								: ( $last['msg'] ?: __( 'Lỗi kết nối.', 'saleoto-lead-sync' ) );
 							/* translators: 1: status message, 2: formatted date/time */
-							$status_text = sprintf( __( '%1$s (checked %2$s)', 'saleoto-lead-sync' ), $base_msg, wp_date( 'd/m H:i', (int) $last['luc'] ) );
+							$status_text = sprintf( __( '%1$s (kiểm tra lúc %2$s)', 'saleoto-lead-sync' ), $base_msg, wp_date( 'd/m H:i', (int) $last['luc'] ) );
 						}
 						if ( ! empty( $send['luc'] ) ) {
 							$status_text .= ' · ' . sprintf(
 								/* translators: 1: formatted date/time, 2: delivery outcome */
-								__( 'Last delivery %1$s: %2$s.', 'saleoto-lead-sync' ),
+								__( 'Lần gửi gần nhất %1$s: %2$s.', 'saleoto-lead-sync' ),
 								wp_date( 'd/m H:i', (int) $send['luc'] ),
-								! empty( $send['ok'] ) ? __( 'success', 'saleoto-lead-sync' ) : (string) $send['msg']
+								! empty( $send['ok'] ) ? __( 'thành công', 'saleoto-lead-sync' ) : (string) $send['msg']
 							);
 						}
 						?>
 						<div class="notice notice-<?php echo esc_attr( $ok ? 'success' : ( $cho ? 'warning' : 'error' ) ); ?> inline saleoto-lead-status">
-							<p><b><?php esc_html_e( 'Status:', 'saleoto-lead-sync' ); ?></b> <?php echo esc_html( $status_text ); ?></p>
+							<p><b><?php esc_html_e( 'Trạng thái:', 'saleoto-lead-sync' ); ?></b> <?php echo esc_html( $status_text ); ?></p>
 						</div>
 					<?php endif; ?>
 
@@ -352,26 +352,26 @@ final class SaleOto_Lead_Admin {
 							<b>
 								<?php
 								/* translators: %d: number of queued leads */
-								echo esc_html( sprintf( __( '%d lead(s) queued for retry', 'saleoto-lead-sync' ), count( $queue ) ) );
+								echo esc_html( sprintf( __( '%d khách đang chờ gửi lại', 'saleoto-lead-sync' ), count( $queue ) ) );
 								?>
 							</b>
 							<?php if ( '' !== $last_err ) : ?>
 								<?php echo esc_html( ' – ' . $last_err ); ?>
 							<?php endif; ?>
 							<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=saleoto_lead_flush' ), 'saleoto_lead_flush' ) ); ?>">
-								<?php esc_html_e( 'Retry Now', 'saleoto-lead-sync' ); ?>
+								<?php esc_html_e( 'Gửi lại ngay', 'saleoto-lead-sync' ); ?>
 							</a>
 						</p>
 					<?php endif; ?>
 
 					<table class="form-table saleoto-lead-table" role="presentation">
 						<tr>
-							<th scope="row"><label for="saleoto-lead-key"><?php esc_html_e( 'Lead Key', 'saleoto-lead-sync' ); ?></label></th>
+							<th scope="row"><label for="saleoto-lead-key"><?php esc_html_e( 'Khóa nhận khách', 'saleoto-lead-sync' ); ?></label></th>
 							<td>
 								<input id="saleoto-lead-key" type="text" class="regular-text code saleoto-lead-key" name="saleoto_lead[key]" value="<?php echo esc_attr( SaleOto_Lead_Core::mask_key( (string) $opt['key'] ) ); ?>" placeholder="xdhl_…" autocomplete="off" spellcheck="false">
 								<?php if ( SaleOto_Lead_Core::ready() ) : ?>
 									<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=saleoto_lead_check' ), 'saleoto_lead_check' ) ); ?>">
-										<?php esc_html_e( 'Test Connection', 'saleoto-lead-sync' ); ?>
+										<?php esc_html_e( 'Kiểm tra kết nối', 'saleoto-lead-sync' ); ?>
 									</a>
 								<?php endif; ?>
 								<p class="description">
@@ -379,7 +379,7 @@ final class SaleOto_Lead_Admin {
 									echo wp_kses(
 										sprintf(
 											/* translators: %s: current website domain */
-											__( 'This key is bound to domain <b>%s</b>. Enter <code>-</code> and save to remove the key. Your existing form notification emails remain unaffected.', 'saleoto-lead-sync' ),
+											__( 'Khóa này gắn riêng với tên miền <b>%s</b>. Nhập dấu <code>-</code> rồi lưu để gỡ khóa. Email thông báo form hiện có của website không bị ảnh hưởng.', 'saleoto-lead-sync' ),
 											esc_html( $domain )
 										),
 										array(
@@ -395,14 +395,14 @@ final class SaleOto_Lead_Admin {
 				</div>
 
 				<div class="saleoto-lead-card">
-					<h2><?php esc_html_e( '2. Forms to Sync', 'saleoto-lead-sync' ); ?></h2>
+					<h2><?php esc_html_e( '2. Form cần đồng bộ', 'saleoto-lead-sync' ); ?></h2>
 					<p class="saleoto-lead-muted">
-						<?php esc_html_e( 'Phone number, customer name, and vehicle model are auto-detected. Remaining fields are sent as notes. Override any column manually if a form has multiple number fields.', 'saleoto-lead-sync' ); ?>
+						<?php esc_html_e( 'Số điện thoại, tên khách và dòng xe được tự động nhận diện. Các trường còn lại sẽ gửi kèm trong ghi chú. Bạn có thể chọn cột thủ công nếu form có nhiều ô nhập số.', 'saleoto-lead-sync' ); ?>
 					</p>
 
 					<?php if ( ! $active_p ) : ?>
 						<p>
-							<?php esc_html_e( 'No supported form plugin is currently active. Supported plugins: Contact Form 7, WPForms, Fluent Forms, Elementor Pro Forms, Gravity Forms, Forminator, Ninja Forms, JetFormBuilder, Formidable Forms, and MetForm.', 'saleoto-lead-sync' ); ?>
+							<?php esc_html_e( 'Chưa có plugin form nào được hỗ trợ đang kích hoạt. Hỗ trợ: Contact Form 7, WPForms, Fluent Forms, Elementor Pro Forms, Gravity Forms, Forminator, Ninja Forms, JetFormBuilder, Formidable Forms và MetForm.', 'saleoto-lead-sync' ); ?>
 						</p>
 					<?php else : ?>
 						<?php foreach ( $active_p as $pkey => $pinfo ) : ?>
@@ -412,19 +412,19 @@ final class SaleOto_Lead_Admin {
 								</div>
 								<table class="form-table saleoto-lead-table" role="presentation">
 									<tr>
-										<th scope="row"><?php esc_html_e( 'Auto-sync forms', 'saleoto-lead-sync' ); ?></th>
+										<th scope="row"><?php esc_html_e( 'Tự động đồng bộ form', 'saleoto-lead-sync' ); ?></th>
 										<td>
 											<label>
 												<input type="checkbox" name="saleoto_lead[auto_all][elementor]" value="1" <?php checked( $opt['auto_all']['elementor'] ?? '1', '1' ); ?>>
-												<?php esc_html_e( 'Automatically sync all Elementor Pro Forms containing a phone number', 'saleoto-lead-sync' ); ?>
+												<?php esc_html_e( 'Tự động đồng bộ mọi Elementor Pro Form có chứa số điện thoại', 'saleoto-lead-sync' ); ?>
 											</label>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><label for="saleoto-lead-el-skip"><?php esc_html_e( 'Ignore forms containing', 'saleoto-lead-sync' ); ?></label></th>
+										<th scope="row"><label for="saleoto-lead-el-skip"><?php esc_html_e( 'Bỏ qua form có tên chứa', 'saleoto-lead-sync' ); ?></label></th>
 										<td>
 											<input id="saleoto-lead-el-skip" type="text" class="regular-text saleoto-lead-wide-input" name="saleoto_lead[el_skip]" value="<?php echo esc_attr( (string) $opt['el_skip'] ); ?>">
-											<p class="description"><?php esc_html_e( 'Comma-separated keywords (e.g. recruitment, internal). Matching Elementor forms will be skipped.', 'saleoto-lead-sync' ); ?></p>
+											<p class="description"><?php esc_html_e( 'Các từ khóa cách nhau bởi dấu phẩy (VD: tuyển dụng, nội bộ). Các form Elementor khớp từ khóa sẽ được bỏ qua.', 'saleoto-lead-sync' ); ?></p>
 										</td>
 									</tr>
 								</table>
@@ -439,27 +439,27 @@ final class SaleOto_Lead_Admin {
 										<span class="saleoto-lead-muted">
 											<?php
 											/* translators: %d: number of forms */
-											echo esc_html( sprintf( __( '(%d forms)', 'saleoto-lead-sync' ), count( $forms ) ) );
+											echo esc_html( sprintf( __( '(%d form)', 'saleoto-lead-sync' ), count( $forms ) ) );
 											?>
 										</span>
 									</h3>
 									<?php if ( $forms ) : ?>
 										<button type="button" class="button button-small saleoto-lead-toggle-all" data-group="<?php echo esc_attr( $pkey ); ?>">
-											<?php esc_html_e( 'Toggle All', 'saleoto-lead-sync' ); ?>
+											<?php esc_html_e( 'Chọn / Bỏ chọn tất cả', 'saleoto-lead-sync' ); ?>
 										</button>
 									<?php endif; ?>
 								</div>
 								<?php if ( ! $forms ) : ?>
-									<p class="saleoto-lead-muted"><?php esc_html_e( 'No published forms found.', 'saleoto-lead-sync' ); ?></p>
+									<p class="saleoto-lead-muted"><?php esc_html_e( 'Chưa tìm thấy form nào đang xuất bản.', 'saleoto-lead-sync' ); ?></p>
 								<?php else : ?>
 									<table class="widefat striped saleoto-lead-forms-table">
 										<thead>
 											<tr>
-												<th class="saleoto-lead-col-cb"><?php esc_html_e( 'Sync', 'saleoto-lead-sync' ); ?></th>
-												<th class="saleoto-lead-col-name"><?php esc_html_e( 'Form', 'saleoto-lead-sync' ); ?></th>
-												<th><?php esc_html_e( 'Phone Field', 'saleoto-lead-sync' ); ?></th>
-												<th><?php esc_html_e( 'Name Field', 'saleoto-lead-sync' ); ?></th>
-												<th><?php esc_html_e( 'Vehicle Field', 'saleoto-lead-sync' ); ?></th>
+												<th class="saleoto-lead-col-cb"><?php esc_html_e( 'Đồng bộ', 'saleoto-lead-sync' ); ?></th>
+												<th class="saleoto-lead-col-name"><?php esc_html_e( 'Biểu mẫu (Form)', 'saleoto-lead-sync' ); ?></th>
+												<th><?php esc_html_e( 'Trường SĐT', 'saleoto-lead-sync' ); ?></th>
+												<th><?php esc_html_e( 'Trường Họ tên', 'saleoto-lead-sync' ); ?></th>
+												<th><?php esc_html_e( 'Trường Dòng xe', 'saleoto-lead-sync' ); ?></th>
 											</tr>
 										</thead>
 										<tbody>
@@ -490,31 +490,31 @@ final class SaleOto_Lead_Admin {
 					<?php endif; ?>
 
 					<p class="saleoto-lead-submit">
-						<?php submit_button( __( 'Save Settings', 'saleoto-lead-sync' ), 'primary', 'submit', false ); ?>
+						<?php submit_button( __( 'Lưu cài đặt', 'saleoto-lead-sync' ), 'primary', 'submit', false ); ?>
 					</p>
 				</div>
 			</form>
 
 			<div class="saleoto-lead-card">
 				<div class="saleoto-lead-provider-hd saleoto-lead-provider-hd--top">
-					<h2><?php esc_html_e( '3. Recent Deliveries (last 20)', 'saleoto-lead-sync' ); ?></h2>
+					<h2><?php esc_html_e( '3. Lịch sử gửi gần đây (20 lượt cuối)', 'saleoto-lead-sync' ); ?></h2>
 					<?php if ( $logs ) : ?>
 						<a class="button button-small" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=saleoto_lead_clear_log' ), 'saleoto_lead_clear_log' ) ); ?>">
-							<?php esc_html_e( 'Clear Log', 'saleoto-lead-sync' ); ?>
+							<?php esc_html_e( 'Xóa nhật ký', 'saleoto-lead-sync' ); ?>
 						</a>
 					<?php endif; ?>
 				</div>
 				<?php if ( ! $logs ) : ?>
-					<p class="saleoto-lead-muted"><?php esc_html_e( 'No leads have been sent yet.', 'saleoto-lead-sync' ); ?></p>
+					<p class="saleoto-lead-muted"><?php esc_html_e( 'Chưa có lượt gửi khách nào.', 'saleoto-lead-sync' ); ?></p>
 				<?php else : ?>
 					<table class="widefat striped">
 						<thead>
 							<tr>
-								<th class="saleoto-lead-col-time"><?php esc_html_e( 'Time', 'saleoto-lead-sync' ); ?></th>
-								<th><?php esc_html_e( 'Form', 'saleoto-lead-sync' ); ?></th>
-								<th class="saleoto-lead-col-phone"><?php esc_html_e( 'Phone (masked)', 'saleoto-lead-sync' ); ?></th>
-								<th class="saleoto-lead-col-status"><?php esc_html_e( 'Status', 'saleoto-lead-sync' ); ?></th>
-								<th><?php esc_html_e( 'Details', 'saleoto-lead-sync' ); ?></th>
+								<th class="saleoto-lead-col-time"><?php esc_html_e( 'Thời gian', 'saleoto-lead-sync' ); ?></th>
+								<th><?php esc_html_e( 'Biểu mẫu', 'saleoto-lead-sync' ); ?></th>
+								<th class="saleoto-lead-col-phone"><?php esc_html_e( 'SĐT (đã che)', 'saleoto-lead-sync' ); ?></th>
+								<th class="saleoto-lead-col-status"><?php esc_html_e( 'Trạng thái', 'saleoto-lead-sync' ); ?></th>
+								<th><?php esc_html_e( 'Chi tiết', 'saleoto-lead-sync' ); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -525,7 +525,7 @@ final class SaleOto_Lead_Admin {
 									<td><code><?php echo esc_html( (string) ( $entry['sdt'] ?? '***' ) ); ?></code></td>
 									<td>
 										<span class="saleoto-lead-badge <?php echo ! empty( $entry['ok'] ) ? 'saleoto-lead-ok' : 'saleoto-lead-err'; ?>">
-											<?php echo ! empty( $entry['ok'] ) ? esc_html__( 'Sent', 'saleoto-lead-sync' ) : esc_html__( 'Failed', 'saleoto-lead-sync' ); ?>
+											<?php echo ! empty( $entry['ok'] ) ? esc_html__( 'Đã gửi', 'saleoto-lead-sync' ) : esc_html__( 'Thất bại', 'saleoto-lead-sync' ); ?>
 										</span>
 									</td>
 									<td><?php echo esc_html( (string) ( $entry['msg'] ?? '' ) ); ?></td>
@@ -538,16 +538,16 @@ final class SaleOto_Lead_Admin {
 
 			<div class="saleoto-lead-card">
 				<details>
-					<summary class="saleoto-lead-summary"><?php esc_html_e( 'For Developers & Custom Forms', 'saleoto-lead-sync' ); ?></summary>
-					<p class="saleoto-lead-muted"><?php esc_html_e( 'For custom-coded HTML forms or unsupported plugins, call the helper function after a valid submission:', 'saleoto-lead-sync' ); ?></p>
+					<summary class="saleoto-lead-summary"><?php esc_html_e( 'Dành cho lập trình viên & Form tùy chỉnh', 'saleoto-lead-sync' ); ?></summary>
+					<p class="saleoto-lead-muted"><?php esc_html_e( 'Với form HTML tự viết hoặc plugin chưa nằm trong danh sách hỗ trợ, hãy gọi hàm sau khi khách gửi form hợp lệ:', 'saleoto-lead-sync' ); ?></p>
 					<pre class="saleoto-lead-pre">if ( function_exists( 'saleoto_lead_send' ) ) {
     saleoto_lead_send( array(
         'sdt'     => '0912345678',
-        'ten'     => 'John Nguyen',
+        'ten'     => 'Nguyễn Văn A',
         'xe'      => 'Mazda CX-5',
-        'form'    => 'Homepage Quote Form',
+        'form'    => 'Form báo giá trang chủ',
         'y_dinh'  => 'Báo giá',
-        'ghi_chu' => 'Installment 80%',
+        'ghi_chu' => 'Trả góp 80%',
     ) );
 }</pre>
 				</details>
