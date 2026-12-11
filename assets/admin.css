@@ -1,0 +1,149 @@
+.saleoto-lead-wrap {
+	max-width: 1020px;
+}
+
+.saleoto-lead-ver {
+	font-size: 13px;
+	font-weight: 400;
+	color: #646970;
+}
+
+.saleoto-lead-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 18px 20px;
+	margin: 16px 0;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.saleoto-lead-card h2 {
+	margin: 0 0 10px;
+	font-size: 16px;
+}
+
+.saleoto-lead-steps {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 12px;
+	margin-top: 10px;
+}
+
+.saleoto-lead-step {
+	background: #f6f7f7;
+	border-radius: 6px;
+	padding: 12px 14px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.saleoto-lead-step b {
+	display: block;
+	margin-bottom: 4px;
+	color: #1d2327;
+}
+
+.saleoto-lead-status {
+	margin: 8px 0 12px !important;
+}
+
+.saleoto-lead-table {
+	margin-top: 0;
+}
+
+.saleoto-lead-key {
+	min-width: 340px;
+}
+
+.saleoto-lead-wide-input {
+	width: 100%;
+	max-width: 520px;
+}
+
+.saleoto-lead-provider-hd {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 16px 0 8px;
+}
+
+.saleoto-lead-provider-hd--top {
+	margin-top: 0;
+}
+
+.saleoto-lead-provider-hd h2,
+.saleoto-lead-provider-hd h3 {
+	margin: 0;
+}
+
+.saleoto-lead-provider-hd h3 {
+	font-size: 14px;
+}
+
+.saleoto-lead-muted {
+	color: #646970;
+	font-size: 12.5px;
+}
+
+.saleoto-lead-forms-table {
+	margin-bottom: 12px;
+}
+
+.saleoto-lead-col-cb {
+	width: 48px;
+}
+
+.saleoto-lead-col-name {
+	min-width: 200px;
+}
+
+.saleoto-lead-col-time {
+	width: 130px;
+}
+
+.saleoto-lead-col-phone {
+	width: 125px;
+}
+
+.saleoto-lead-col-status {
+	width: 100px;
+}
+
+.saleoto-lead-select {
+	max-width: 190px;
+}
+
+.saleoto-lead-submit {
+	margin-top: 14px;
+}
+
+.saleoto-lead-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.saleoto-lead-ok {
+	background: #e7f7ed;
+	color: #116329;
+}
+
+.saleoto-lead-err {
+	background: #fdecea;
+	color: #b42318;
+}
+
+.saleoto-lead-summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.saleoto-lead-pre {
+	background: #f6f7f7;
+	padding: 12px;
+	border-radius: 6px;
+	overflow: auto;
+	font-size: 12.5px;
+}
